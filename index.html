@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="الساقي">
+<meta name="theme-color" content="#0A0A0F">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-startup-image" href="icon-512.png">
+<title>مشاريع الساقي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   FOUNDATIONS
+═══════════════════════════════════════ */
+:root {
+  --bg: #0A0A0F;
+  --bg2: #111118;
+  --bg3: #18181F;
+  --bg4: #1E1E28;
+  --card: #1C1C24;
+  --card2: #222230;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: rgba(201,168,76,0.15);
+  --gold-glow: rgba(201,168,76,0.25);
+
+  --green: #2ECC7A;
+  --green-dim: rgba(46,204,122,0.12);
+  --green-dark: #1A4731;
+
+  --blue: #4A9EFF;
+  --blue-dim: rgba(74,158,255,0.12);
+
+  --purple: #9B72FF;
+  --purple-dim: rgba(155,114,255,0.12);
+
+  --red: #FF5E5E;
+  --red-dim: rgba(255,94,94,0.12);
+  --orange: #FF9A3C;
+
+  --text: #F0F0F5;
+  --text2: #A0A0B0;
+  --text3: #606075;
+
+  --safe-top: env(safe-area-inset-top, 44px);
+  --safe-bottom: env(safe-area-inset-bottom, 34px);
+  --tab-height: 60px;
+  --status-height: calc(var(--safe-top) + 0px);
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cairo', -apple-system, sans-serif;
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════
+   APP SHELL
+═══════════════════════════════════════ */
+#app {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════
+   STATUS BAR AREA
+═══════════════════════════════════════ */
+.status-bar {
+  height: var(--safe-top);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════
+   TOP HEADER
+═══════════════════════════════════════ */
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px 8px;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.header-title {
+  font-family: 'Amiri', serif;
+  font-size: 20px;
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.header-subtitle {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 1px;
+}
+
+.header-avatar {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--green-dark), #2D6B4A);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  border: 2px solid var(--gold);
+}
+
+/* ═══════════════════════════════════════
+   PAGE CONTAINER
+═══════════════════════════════════════ */
+.pages-wrap {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(var(--tab-height) + var(--safe-bottom) + 16px);
+  opacity: 0;
+  transform: translateX(-20px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.page.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: all;
+}
+
+/* ═══════════════════════════════════════
+   TAB BAR
+═══════════════════════════════════════ */
+.tab-bar {
+  flex-shrink: 0;
+  height: calc(var(--tab-height) + var(--safe-bottom));
+  background: rgba(16,16,22,0.95);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  padding-top: 8px;
+  padding-bottom: var(--safe-bottom);
+  z-index: 100;
+}
+
+.tab-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--text3);
+  transition: color 0.2s;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+}
+
+.tab-btn.active { color: var(--gold-light); }
+
+.tab-icon {
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.tab-btn.active .tab-icon {
+  transform: scale(1.1);
+}
+
+.tab-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  font-family: 'Cairo', sans-serif;
+}
+
+/* ═══════════════════════════════════════
+   SCROLL CONTENT PADDING
+═══════════════════════════════════════ */
+.page-content {
+  padding: 16px 16px 0;
+}
+
+/* ═══════════════════════════════════════
+   PAGE HEADERS
+═══════════════════════════════════════ */
+.page-hero {
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: repeating-linear-gradient(45deg, currentColor 0, currentColor 1px, transparent 1px, transparent 14px),
+                    repeating-linear-gradient(-45deg, currentColor 0, currentColor 1px, transparent 1px, transparent 14px);
+}
+
+.hero-gold { background: linear-gradient(135deg, #1A1208 0%, #2A1E0A 50%, #1A1208 100%); color: var(--gold); }
+.hero-green { background: linear-gradient(135deg, #081A10 0%, #0D2419 100%); color: var(--green); }
+.hero-blue { background: linear-gradient(135deg, #08111A 0%, #0D1B2A 100%); color: var(--blue); }
+.hero-purple { background: linear-gradient(135deg, #100B1A 0%, #1A1228 100%); color: var(--purple); }
+
+.hero-emoji { font-size: 36px; margin-bottom: 10px; display: block; }
+.hero-title {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.hero-sub {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════════
+   CARDS
+═══════════════════════════════════════ */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.card-header {
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.ci-gold { background: var(--gold-dim); }
+.ci-green { background: var(--green-dim); }
+.ci-blue { background: var(--blue-dim); }
+.ci-purple { background: var(--purple-dim); }
+.ci-red { background: var(--red-dim); }
+
+.card-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.card-sublabel {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 1px;
+}
+
+.card-body {
+  padding: 14px 18px;
+}
+
+/* ═══════════════════════════════════════
+   STAT ROWS
+═══════════════════════════════════════ */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+.stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+.stat-key { font-size: 13px; color: var(--text2); }
+.stat-val { font-size: 13px; font-weight: 700; color: var(--text); text-align: left; direction: ltr; }
+.stat-val.gold { color: var(--gold-light); }
+.stat-val.green { color: var(--green); }
+.stat-val.red { color: var(--red); }
+.stat-val.blue { color: var(--blue); }
+
+/* ═══════════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════════ */
+.progress-item {
+  margin-bottom: 14px;
+}
+.progress-item:last-child { margin-bottom: 0; }
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 6px;
+}
+.progress-pct { color: var(--gold-light); font-weight: 700; }
+.progress-track {
+  height: 6px;
+  background: var(--bg3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+.pf-gold { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+.pf-green { background: linear-gradient(90deg, #1A7A45, var(--green)); }
+.pf-blue { background: linear-gradient(90deg, #1A5E9A, var(--blue)); }
+.pf-purple { background: linear-gradient(90deg, #5C3E9A, var(--purple)); }
+
+/* ═══════════════════════════════════════
+   GRID 2 COLS
+═══════════════════════════════════════ */
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mini-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 14px;
+  text-align: center;
+}
+
+.mini-num {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.mini-label { font-size: 11px; color: var(--text3); }
+.mc-gold .mini-num { color: var(--gold-light); }
+.mc-green .mini-num { color: var(--green); }
+.mc-blue .mini-num { color: var(--blue); }
+.mc-purple .mini-num { color: var(--purple); }
+.mc-red .mini-num { color: var(--red); }
+
+/* ═══════════════════════════════════════
+   SECTION TITLE
+═══════════════════════════════════════ */
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 2px 10px;
+}
+
+/* ═══════════════════════════════════════
+   TAGS / BADGES
+═══════════════════════════════════════ */
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.tag-gold { background: var(--gold-dim); color: var(--gold-light); border: 1px solid rgba(201,168,76,0.3); }
+.tag-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(46,204,122,0.25); }
+.tag-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(74,158,255,0.25); }
+.tag-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,94,94,0.25); }
+.tag-purple { background: var(--purple-dim); color: var(--purple); }
+
+/* ═══════════════════════════════════════
+   STEP LIST
+═══════════════════════════════════════ */
+.step-list { padding: 0; }
+.step-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.step-item:last-child { border-bottom: none; }
+.step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.sd-gold { background: var(--gold-dim); color: var(--gold-light); border: 1px solid var(--gold); }
+.sd-green { background: var(--green-dim); color: var(--green); border: 1px solid var(--green); }
+.sd-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue); }
+.sd-done { background: var(--green-dim); color: var(--green); }
+
+.step-content {}
+.step-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.step-desc { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+/* ═══════════════════════════════════════
+   TIMELINE
+═══════════════════════════════════════ */
+.timeline { position: relative; padding-right: 22px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  right: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--border2);
+}
+
+.tl-item { position: relative; margin-bottom: 16px; }
+.tl-dot {
+  position: absolute;
+  right: -22px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid;
+  background: var(--bg);
+}
+.tld-gold { border-color: var(--gold); }
+.tld-green { border-color: var(--green); }
+.tld-blue { border-color: var(--blue); }
+.tld-done { border-color: var(--green); background: var(--green); }
+
+.tl-phase { font-size: 11px; color: var(--text3); margin-bottom: 2px; }
+.tl-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.tl-desc { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+/* ═══════════════════════════════════════
+   ALERT BOXES
+═══════════════════════════════════════ */
+.alert {
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.alert-text { font-size: 12px; line-height: 1.7; }
+.alert-title { font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+.al-gold { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); color: var(--gold-light); }
+.al-green { background: rgba(46,204,122,0.07); border: 1px solid rgba(46,204,122,0.2); color: var(--green); }
+.al-blue { background: rgba(74,158,255,0.07); border: 1px solid rgba(74,158,255,0.2); color: var(--blue); }
+.al-red { background: rgba(255,94,94,0.07); border: 1px solid rgba(255,94,94,0.2); color: var(--red); }
+.al-purple { background: rgba(155,114,255,0.08); border: 1px solid rgba(155,114,255,0.2); color: var(--purple); }
+
+/* ═══════════════════════════════════════
+   ACCORDION
+═══════════════════════════════════════ */
+.accordion-item { margin-bottom: 8px; }
+.accordion-trigger {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text);
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  direction: rtl;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+}
+.accordion-trigger.open { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-color: var(--gold); }
+.accordion-trigger.open .acc-arrow { transform: rotate(180deg); }
+.acc-left { display: flex; align-items: center; gap: 8px; }
+.acc-arrow { font-size: 10px; color: var(--text3); transition: transform 0.25s; }
+.accordion-body {
+  background: var(--card2);
+  border: 1px solid var(--gold);
+  border-top: none;
+  border-bottom-left-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s ease;
+}
+.accordion-body.open { max-height: 1000px; }
+.accordion-content { padding: 14px 16px; }
+
+/* ═══════════════════════════════════════
+   PLANNER / SCHEDULE
+═══════════════════════════════════════ */
+.time-block {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  align-items: stretch;
+}
+.tb-time {
+  font-size: 11px;
+  color: var(--text3);
+  width: 44px;
+  flex-shrink: 0;
+  padding-top: 10px;
+  text-align: center;
+  direction: ltr;
+}
+.tb-card {
+  flex: 1;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  border-right: 3px solid;
+}
+.tb-gold { background: rgba(201,168,76,0.06); border-color: var(--gold); }
+.tb-green { background: rgba(46,204,122,0.06); border-color: var(--green); }
+.tb-blue { background: rgba(74,158,255,0.06); border-color: var(--blue); }
+.tb-purple { background: rgba(155,114,255,0.07); border-color: var(--purple); }
+.tb-red { background: rgba(255,94,94,0.06); border-color: var(--red); }
+.tb-gray { background: rgba(255,255,255,0.03); border-color: var(--text3); }
+.tb-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.tb-detail { font-size: 11px; color: var(--text2); }
+
+/* ═══════════════════════════════════════
+   BIG NUMBER DISPLAY
+═══════════════════════════════════════ */
+.big-stat {
+  text-align: center;
+  padding: 20px 0;
+}
+.big-num {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.big-label { font-size: 13px; color: var(--text3); }
+
+/* ═══════════════════════════════════════
+   TABLE (simple)
+═══════════════════════════════════════ */
+.mini-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+.mini-table th {
+  background: var(--bg3);
+  color: var(--text3);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+.mini-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.mini-table tr:last-child td { border-bottom: none; }
+.mini-table td:first-child { color: var(--text); font-weight: 600; }
+.mini-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+/* ═══════════════════════════════════════
+   RESIDENCY SPECIFIC
+═══════════════════════════════════════ */
+.rights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.right-item {
+  background: var(--bg3);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.right-icon { font-size: 18px; display: block; margin-bottom: 5px; }
+.right-title { font-weight: 700; color: var(--text); font-size: 12px; }
+.right-val { color: var(--text2); font-size: 11px; margin-top: 2px; }
+
+/* ═══════════════════════════════════════
+   INSTALL GUIDE (special)
+═══════════════════════════════════════ */
+.install-step {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.install-step:last-child { border-bottom: none; }
+.install-num {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--gold-dim), rgba(201,168,76,0.08));
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.install-text {}
+.install-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.install-desc { font-size: 12px; color: var(--text2); line-height: 1.7; }
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.card { animation: fadeUp 0.4s ease both; }
+.card:nth-child(2) { animation-delay: 0.05s; }
+.card:nth-child(3) { animation-delay: 0.1s; }
+.card:nth-child(4) { animation-delay: 0.15s; }
+.card:nth-child(5) { animation-delay: 0.2s; }
+
+/* ═══════════════════════════════════════
+   SCROLLBAR HIDE
+═══════════════════════════════════════ */
+.page::-webkit-scrollbar { display: none; }
+.page { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ═══════════════════════════════════════
+   DIVIDER
+═══════════════════════════════════════ */
+.divider { height:1px; background: var(--border); margin: 14px 0; }
+
+/* notification dot */
+.notif-dot {
+  width:8px; height:8px; background:var(--red);
+  border-radius:50%; position:absolute; top:2px; left:50%; transform:translateX(8px);
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- STATUS BAR -->
+  <div class="status-bar"></div>
+
+  <!-- TOP HEADER -->
+  <div class="top-header">
+    <div>
+      <div class="header-title">مشاريع الساقي ✦</div>
+      <div class="header-subtitle">خطة الاستثمار — المدينة المنورة</div>
+    </div>
+    <div class="header-avatar">🕌</div>
+  </div>
+
+  <!-- PAGES -->
+  <div class="pages-wrap">
+
+    <!-- ══════════════════════════════
+         PAGE 1: DASHBOARD (الرئيسية)
+    ═══════════════════════════════════ -->
+    <div class="page active" id="page-home">
+      <div class="page-content">
+
+        <div class="page-hero hero-gold">
+          <span class="hero-emoji">📊</span>
+          <div class="hero-title">لوحة المتابعة الاستراتيجية</div>
+          <div class="hero-sub">3 مشاريع مترابطة • المدينة المنورة على ساكنها الصلاة والسلام</div>
+        </div>
+
+        <!-- KPI GRID -->
+        <div class="section-title">المؤشرات الرئيسية</div>
+        <div class="grid2">
+          <div class="mini-card mc-gold">
+            <div class="mini-num">14M+</div>
+            <div class="mini-label">هدف الإيرادات (ر.س)</div>
+          </div>
+          <div class="mini-card mc-green">
+            <div class="mini-num">3</div>
+            <div class="mini-label">مشاريع نشطة</div>
+          </div>
+          <div class="mini-card mc-blue">
+            <div class="mini-num">365</div>
+            <div class="mini-label">يوم خارطة طريق</div>
+          </div>
+          <div class="mini-card mc-purple">
+            <div class="mini-num">IPO</div>
+            <div class="mini-label">الهدف النهائي</div>
+          </div>
+        </div>
+
+        <!-- PROJECT CARDS -->
+        <div class="section-title">نظرة سريعة على المشاريع</div>
+
+        <div class="card" onclick="switchTab('saqi')">
+          <div class="card-header">
+            <div class="card-icon ci-gold">🍵</div>
+            <div style="flex:1">
+              <div class="card-label">مشروع الساقي</div>
+              <div class="card-sublabel">سلسلة كشك شاي — المدينة المنورة</div>
+            </div>
+            <span class="tag tag-gold">مرحلة 1</span>
+          </div>
+          <div class="card-body">
+            <div class="progress-item">
+              <div class="progress-label"><span>التخطيط والتأسيس</span><span class="progress-pct">65%</span></div>
+              <div class="progress-track"><div class="progress-fill pf-gold" style="width:65%"></div></div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">البنية القانونية</span>
+              <span class="stat-val gold">SHAMS UAE + SA</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">هدف التعادل</span>
+              <span class="stat-val green">90 يوم</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">الأفق الكبير</span>
+              <span class="stat-val blue">Unicorn Scale</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" onclick="switchTab('taiba')">
+          <div class="card-header">
+            <div class="card-icon ci-green">💊</div>
+            <div style="flex:1">
+              <div class="card-label">مشروع طيبة الصيدلاني</div>
+              <div class="card-sublabel">صيدليات + PharmaPredict AI</div>
+            </div>
+            <span class="tag tag-green">مرحلة 2</span>
+          </div>
+          <div class="card-body">
+            <div class="progress-item">
+              <div class="progress-label"><span>دراسة الجدوى</span><span class="progress-pct">80%</span></div>
+              <div class="progress-track"><div class="progress-fill pf-green" style="width:80%"></div></div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">النموذج</span>
+              <span class="stat-val green">Dual Engine</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">الميزة التنافسية</span>
+              <span class="stat-val blue">AI + بيانات الحج</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">مسار التقييم</span>
+              <span class="stat-val gold">SoTP مليارية</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" onclick="switchTab('iqama')">
+          <div class="card-header">
+            <div class="card-icon ci-blue">🕌</div>
+            <div style="flex:1">
+              <div class="card-label">الإقامة المميزة العقارية</div>
+              <div class="card-sublabel">التأهيل القانوني للاستثمار</div>
+            </div>
+            <span class="tag tag-blue">ضروري</span>
+          </div>
+          <div class="card-body">
+            <div class="progress-item">
+              <div class="progress-label"><span>البحث والتحليل</span><span class="progress-pct">100%</span></div>
+              <div class="progress-track"><div class="progress-fill pf-blue" style="width:100%"></div></div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">الحد الأدنى للعقار</span>
+              <span class="stat-val gold">4M ريال</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">رسوم الإقامة</span>
+              <span class="stat-val green">4,000 ريال فقط</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">نظام 2026</span>
+              <span class="stat-val blue">دخل التنفيذ يناير 26</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LINKS -->
+        <div class="section-title">روابط سريعة</div>
+        <div class="grid2">
+          <div class="mini-card" onclick="switchTab('plan')" style="cursor:pointer; background:rgba(155,114,255,0.06); border:1px solid rgba(155,114,255,0.2)">
+            <div style="font-size:24px; margin-bottom:6px;">📅</div>
+            <div style="font-size:12px; color:var(--purple); font-weight:700;">الجدولة الأسبوعية</div>
+          </div>
+          <div class="mini-card" style="background:rgba(255,154,60,0.06); border:1px solid rgba(255,154,60,0.2)">
+            <div style="font-size:24px; margin-bottom:6px;">📖</div>
+            <div style="font-size:12px; color:var(--orange); font-weight:700;">سيرة الشيخ</div>
+          </div>
+        </div>
+
+        <div class="alert al-gold" style="margin-top:8px;">
+          <div class="alert-icon">✨</div>
+          <div>
+            <div class="alert-title">الرؤية الكبرى</div>
+            <div class="alert-text" style="color:var(--text2);">بناء إمبراطورية استثمارية في رحاب المدينة المنورة — تجمع بين الخدمة والتقنية والروحانية، انطلاقاً من الحضرة النبوية الشريفة.</div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /page-home -->
+
+    <!-- ══════════════════════════════
+         PAGE 2: AL-SAQI (الساقي)
+    ═══════════════════════════════════ -->
+    <div class="page" id="page-saqi">
+      <div class="page-content">
+
+        <div class="page-hero hero-gold">
+          <span class="hero-emoji">🍵</span>
+          <div class="hero-title">مشروع الساقي</div>
+          <div class="hero-sub">سلسلة كشك شاي كراك — المدينة المنورة<br>نحو مليار ريال على مدى 10 سنوات</div>
+        </div>
+
+        <!-- FINANCIAL SNAPSHOT -->
+        <div class="section-title">اللقطة المالية</div>
+        <div class="grid2">
+          <div class="mini-card mc-gold">
+            <div class="mini-num">60K</div>
+            <div class="mini-label">ر.س تكلفة الإطلاق</div>
+          </div>
+          <div class="mini-card mc-green">
+            <div class="mini-num">90</div>
+            <div class="mini-label">يوم للتعادل</div>
+          </div>
+          <div class="mini-card mc-blue">
+            <div class="mini-num">10M</div>
+            <div class="mini-label">ر.س السيناريو الكبير</div>
+          </div>
+          <div class="mini-card mc-purple">
+            <div class="mini-num">1B+</div>
+            <div class="mini-label">ر.س الهدف Unicorn</div>
+          </div>
+        </div>
+
+        <!-- LEGAL STRUCTURE -->
+        <div class="section-title">البنية القانونية</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-blue">🏛️</div>
+            <div>
+              <div class="card-label">هيكل SHAMS + SA</div>
+              <div class="card-sublabel">UAE Holding + Saudi Operating</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-dot sd-gold">1</div>
+                <div class="step-content">
+                  <div class="step-title">شركة SHAMS الإماراتية (القابضة)</div>
+                  <div class="step-desc">Sharjah Media City Free Zone — تسجيل عن بُعد بتكلفة ~1,500 دولار/سنة. تملك 100% من الشركة السعودية. تستقبل الأرباح عبر DTA لتحقيق كفاءة ضريبية.</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-dot sd-blue">2</div>
+                <div class="step-content">
+                  <div class="step-title">الشركة السعودية التشغيلية</div>
+                  <div class="step-desc">شركة ذات مسؤولية محدودة مرخصة في المدينة المنورة. تُدير الكشك مباشرة وتستقطب الزبائن.</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-dot sd-green">3</div>
+                <div class="step-content">
+                  <div class="step-title">التحسين الضريبي</div>
+                  <div class="step-desc">استغلال DTA مصر-الإمارات لتفادي الازدواج الضريبي. CIT 20%، Zakat 2.5%، WHT محدود عبر هيكل SHAMS.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEAN MODEL -->
+        <div class="section-title">النموذج التقشفي (Phase 1)</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-green">💰</div>
+            <div>
+              <div class="card-label">الكشك الأول — الحد الأدنى القابل للبقاء</div>
+              <div class="card-sublabel">بدون قروض — معدات مستعملة — موظف واحد</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="stat-row">
+              <span class="stat-key">معدات الكشك (مستعملة)</span>
+              <span class="stat-val gold">20,000 ر.س</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">إيجار الموقع (شهري)</span>
+              <span class="stat-val">3,500 ر.س</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">راتب موظف واحد</span>
+              <span class="stat-val">2,500 ر.س</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">المواد الخام والبضاعة</span>
+              <span class="stat-val">8,000 ر.س</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">ترخيص + إجراءات</span>
+              <span class="stat-val">6,000 ر.س</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-key">احتياطي تشغيلي</span>
+              <span class="stat-val">20,000 ر.س</span>
+            </div>
+            <div class="divider"></div>
+            <div class="stat-row">
+              <span class="stat-key" style="font-weight:700; color:var(--text)">إجمالي رأس المال</span>
+              <span class="stat-val gold" style="font-size:16px">~60,000 ر.س</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BREAK-EVEN -->
+        <div class="section-title">تحليل نقطة التعادل</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-gold">📈</div>
+            <div>
+              <div class="card-label">سيناريو التعادل</div>
+              <div class="card-sublabel">محافظ / متوسط / متفائل</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="mini-table" style="width:100%">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>السيناريو</th>
+                    <th>مبيعات/يوم</th>
+                    <th>شهر التعادل</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>محافظ</td><td>150 كوب</td><td>شهر 5</td></tr>
+                  <tr><td>متوسط</td><td>250 كوب</td><td>شهر 3</td></tr>
+                  <tr><td>متفائل</td><td>400+ كوب</td><td>شهر 1.5</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="alert al-gold" style="margin-top:12px;">
+              <div class="alert-icon">🎯</div>
+              <div class="alert-text" style="color:var(--text2);">سعر الكوب المستهدف: 8–15 ريال. الطلب في المدينة المنورة متواصل على مدار 24 ساعة بسبب الحجاج والزوار الدائمين.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROADMAP 365 -->
+        <div class="section-title">خارطة طريق 365 يوم</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-gold">🗺️</div>
+            <div>
+              <div class="card-label">من مصر إلى المدينة</div>
+              <div class="card-sublabel">خطة تفصيلية 12 شهراً</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-dot tld-gold"></div>
+                <div class="tl-phase">الشهر 1-2</div>
+                <div class="tl-title">التأسيس القانوني</div>
+                <div class="tl-desc">تأسيس SHAMS الإماراتية عن بُعد + الإجراءات القانونية السعودية + فتح الحسابات البنكية.</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot tld-blue"></div>
+                <div class="tl-phase">الشهر 3-4</div>
+                <div class="tl-title">الترخيص والموقع</div>
+                <div class="tl-desc">الحصول على ترخيص البلدية + اختيار موقع الكشك في المنطقة المركزية بالمدينة + إعداد الكشك.</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot tld-green"></div>
+                <div class="tl-phase">الشهر 5</div>
+                <div class="tl-title">الإطلاق التجريبي</div>
+                <div class="tl-desc">فتح الكشك الأول + اختبار المنتج + قياس ردود الفعل + تحسين العمليات.</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot tld-gold"></div>
+                <div class="tl-phase">الشهر 6-9</div>
+                <div class="tl-title">التثبيت والنمو</div>
+                <div class="tl-desc">تحقيق التعادل + بناء قاعدة عملاء + توثيق العمليات + التحضير للتوسع.</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot tld-gold"></div>
+                <div class="tl-phase">الشهر 10-12</div>
+                <div class="tl-title">الكشك الثاني + الامتياز</div>
+                <div class="tl-desc">افتتاح موقع ثاني + بناء نموذج الامتياز التجاري (Franchise) للتوسع السريع.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UNICORN ROADMAP -->
+        <div class="section-title">خارطة طريق Unicorn (10M ر.س)</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-purple">🦄</div>
+            <div>
+              <div class="card-label">السيناريو الطموح</div>
+              <div class="card-sublabel">بافتراض استثمار ~10 مليون ريال</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-dot" style="background:var(--gold-dim); color:var(--gold-light); border:1px solid var(--gold);">Y1</div>
+                <div class="step-content">
+                  <div class="step-title">10 كشك في المدينة ومكة</div>
+                  <div class="step-desc">إيرادات 5M ر.س — بناء العلامة التجارية والعمليات</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-dot" style="background:var(--blue-dim); color:var(--blue); border:1px solid var(--blue);">Y3</div>
+                <div class="step-content">
+                  <div class="step-title">50 كشك + دخول الرياض وجدة</div>
+                  <div class="step-desc">إيرادات 25M ر.س — نظام امتياز تجاري كامل</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-dot" style="background:var(--green-dim); color:var(--green); border:1px solid var(--green);">Y5</div>
+                <div class="step-content">
+                  <div class="step-title">200 كشك + التوسع الخليجي</div>
+                  <div class="step-desc">إيرادات 100M ر.س — الإمارات والكويت والبحرين</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-dot" style="background:var(--purple-dim); color:var(--purple); border:1px solid var(--purple);">Y10</div>
+                <div class="step-content">
+                  <div class="step-title">1000+ كشك + IPO</div>
+                  <div class="step-desc">تقييم مليار ريال+ — طرح عام أولي في السوق السعودية</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAX -->
+        <div class="section-title">التحسين الضريبي السعودي</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-red">📋</div>
+            <div><div class="card-label">ضرائب ورسوم المملكة</div></div>
+          </div>
+          <div class="card-body">
+            <div class="stat-row"><span class="stat-key">ضريبة الشركات (CIT)</span><span class="stat-val gold">20%</span></div>
+            <div class="stat-row"><span class="stat-key">الزكاة على السعوديين</span><span class="stat-val">2.5%</span></div>
+            <div class="stat-row"><span class="stat-key">ضريبة القيمة المضافة</span><span class="stat-val">15%</span></div>
+            <div class="stat-row"><span class="stat-key">WHT على توزيعات الأرباح</span><span class="stat-val red">5%</span></div>
+            <div class="stat-row"><span class="stat-key">WHT عبر SHAMS (DTA)</span><span class="stat-val green">0-5%</span></div>
+            <div class="stat-row"><span class="stat-key">Transfer Pricing</span><span class="stat-val blue">مدار داخلياً</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /page-saqi -->
+
+    <!-- ══════════════════════════════
+         PAGE 3: TAIBA + PHARMAPREDICT
+    ═══════════════════════════════════ -->
+    <div class="page" id="page-taiba">
+      <div class="page-content">
+
+        <div class="page-hero hero-green">
+          <span class="hero-emoji">💊</span>
+          <div class="hero-title">مشروع طيبة الصيدلاني</div>
+          <div class="hero-sub">سلسلة صيدليات + PharmaPredict AI<br>نموذج Dual Engine للوصول إلى تقييم مليارات</div>
+        </div>
+
+        <!-- DUAL ENGINE -->
+        <div class="section-title">النموذج ثنائي المحرك</div>
+        <div class="grid2">
+          <div class="mini-card mc-green">
+            <div style="font-size:28px; margin-bottom:6px;">🏪</div>
+            <div style="font-size:13px; font-weight:700; color:var(--green); margin-bottom:4px;">محرك النقد</div>
+            <div style="font-size:11px; color:var(--text3);">سلسلة صيدليات طيبة</div>
+          </div>
+          <div class="mini-card mc-blue">
+            <div style="font-size:28px; margin-bottom:6px;">🤖</div>
+            <div style="font-size:13px; font-weight:700; color:var(--blue); margin-bottom:4px;">محرك التقييم</div>
+            <div style="font-size:11px; color:var(--text3);">PharmaPredict AI SaaS</div>
+          </div>
+        </div>
+
+        <!-- ENGINE 1 -->
+        <div class="section-title">المحرك الأول: صيدليات طيبة</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-green">🏪</div>
+            <div>
+              <div class="card-label">سلسلة صيدليات المدينة المنورة</div>
+              <div class="card-sublabel">اقتصاد الحج + خدمة المقيمين</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="alert al-green" style="margin-bottom:12px;">
+              <div class="alert-icon">🎯</div>
+              <div class="alert-text" style="color:var(--text2);">الميزة التنافسية: المدينة المنورة تستقبل أكثر من 15 مليون زائر سنوياً مع احتياجات صيدلانية موسمية متكررة وقابلة للتنبؤ بدقة.</div>
+            </div>
+            <div class="stat-row"><span class="stat-key">نموذج الإطلاق</span><span class="stat-val gold">صيدلية واحدة → 5 → سلسلة</span></div>
+            <div class="stat-row"><span class="stat-key">استراتيجية مواجهة الغش</span><span class="stat-val blue">توثيق + بروتوكول مكتوب</span></div>
+            <div class="stat-row"><span class="stat-key">موسم الحج</span><span class="stat-val green">ذروة الإيرادات</span></div>
+            <div class="stat-row"><span class="stat-key">الفئة المستهدفة</span><span class="stat-val">حجاج + مقيمون + مستشفيات</span></div>
+            <div class="stat-row"><span class="stat-key">مصادر الإيراد الإضافية</span><span class="stat-val">OTC + خدمات صحية</span></div>
+          </div>
+        </div>
+
+        <!-- 5 PHARMACY STRATEGY -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-blue">📊</div>
+            <div>
+              <div class="card-label">استراتيجية الإطلاق بـ 5 صيدليات</div>
+              <div class="card-sublabel">تحليل مخاطر الإطلاق المتزامن</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAcc(this)">
+                <div class="acc-left"><span>⚠️</span><span>مخاطر الإطلاق المتزامن</span></div>
+                <span class="acc-arrow">▼</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-content">
+                  <div class="step-list">
+                    <div class="step-item"><div class="step-dot sd-gold">!</div><div class="step-content"><div class="step-title">ضغط رأس المال</div><div class="step-desc">5 صيدليات تتطلب ~3-5M ر.س مقدماً مع فترة استرداد أطول.</div></div></div>
+                    <div class="step-item"><div class="step-dot sd-gold">!</div><div class="step-content"><div class="step-title">تعقيد الإدارة</div><div class="step-desc">إدارة 5 مواقع بالتوازي قبل بناء نظام إداري ناضج.</div></div></div>
+                    <div class="step-item"><div class="step-dot sd-gold">!</div><div class="step-content"><div class="step-title">عمليات الغش الموثقة</div><div class="step-desc">سوق الصيدليات السعودي يعاني من ممارسات مضللة تستهدف المستثمرين الأجانب.</div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" style="margin-top:8px;">
+              <button class="accordion-trigger" onclick="toggleAcc(this)">
+                <div class="acc-left"><span>✅</span><span>التوصية: إطلاق تدريجي محمي</span></div>
+                <span class="acc-arrow">▼</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-content">
+                  <div class="step-list">
+                    <div class="step-item"><div class="step-dot sd-green">1</div><div class="step-content"><div class="step-title">صيدلية واحدة أولاً (6 أشهر)</div><div class="step-desc">إثبات النموذج + بناء العلاقات + التحقق من الأرقام الفعلية.</div></div></div>
+                    <div class="step-item"><div class="step-dot sd-green">2</div><div class="step-content"><div class="step-title">صيدليتان إضافيتان (شهر 12)</div><div class="step-desc">بعد التحقق من ربحية الأولى وبناء الفريق الإداري.</div></div></div>
+                    <div class="step-item"><div class="step-dot sd-green">3</div><div class="step-content"><div class="step-title">التوسع الكامل (Year 3)</div><div class="step-desc">5+ صيدليات مع نظام PharmaPredict تشتغل بكامل طاقتها.</div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ENGINE 2: PHARMAPREDICT -->
+        <div class="section-title">المحرك الثاني: PharmaPredict AI</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-purple">🤖</div>
+            <div>
+              <div class="card-label">PharmaPredict</div>
+              <div class="card-sublabel">AI-powered Pharmaceutical Demand Forecasting SaaS</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="alert al-purple" style="margin-bottom:12px;">
+              <div class="alert-icon">💡</div>
+              <div class="alert-text" style="color:var(--text2);">الفكرة الجوهرية: بيانات الطلب الدوائي في المدينة المنورة تتبع أنماطاً موسمية مرتبطة بمواسم الحج والعمرة — لا يملكها أحد بكمية كافية. صيدليات طيبة = مصدر البيانات.</div>
+            </div>
+
+            <div class="stat-row"><span class="stat-key">نوع المنتج</span><span class="stat-val blue">B2B SaaS Platform</span></div>
+            <div class="stat-row"><span class="stat-key">العملاء المستهدفون</span><span class="stat-val">صيدليات + موردون + مستشفيات</span></div>
+            <div class="stat-row"><span class="stat-key">الميزة الفريدة</span><span class="stat-val gold">بيانات حصرية من الحرمين</span></div>
+            <div class="stat-row"><span class="stat-key">نموذج الإيراد</span><span class="stat-val green">SaaS Subscription</span></div>
+            <div class="stat-row"><span class="stat-key">المضاعف التقييمي</span><span class="stat-val purple">10-20x ARR (SaaS)</span></div>
+          </div>
+        </div>
+
+        <!-- VALUATION MODEL -->
+        <div class="section-title">نموذج تقييم SoTP (مجموع الأجزاء)</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-gold">💎</div>
+            <div>
+              <div class="card-label">Sum-of-the-Parts Valuation</div>
+              <div class="card-sublabel">مسار الوصول إلى تقييم مليارات</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="mini-table">
+              <table class="mini-table">
+                <thead>
+                  <tr><th>المكوّن</th><th>المضاعف</th><th>هدف التقييم</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>صيدليات طيبة</td><td>6-8x EBITDA</td><td>200-400M ر.س</td></tr>
+                  <tr><td>PharmaPredict SaaS</td><td>10-20x ARR</td><td>500M-1B ر.س</td></tr>
+                  <tr><td>قاعدة البيانات الحصرية</td><td>Strategic Asset</td><td>+50-100M ر.س</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="alert al-gold" style="margin-top:12px;">
+              <div class="alert-icon">🎯</div>
+              <div class="alert-text" style="color:var(--text2);">إجمالي التقييم المستهدف عند IPO: <strong style="color:var(--gold-light);">1.5 - 2 مليار ريال</strong> خلال 7-10 سنوات من الإطلاق.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IPO ROADMAP -->
+        <div class="section-title">خارطة طريق IPO</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-green">📈</div>
+            <div><div class="card-label">مراحل الوصول للطرح العام</div></div>
+          </div>
+          <div class="card-body">
+            <div class="timeline">
+              <div class="tl-item"><div class="tl-dot tld-gold"></div><div class="tl-phase">Y1-2</div><div class="tl-title">التأسيس والإثبات</div><div class="tl-desc">صيدلية أولى + جمع بيانات PharmaPredict + إثبات Product-Market Fit.</div></div>
+              <div class="tl-item"><div class="tl-dot tld-blue"></div><div class="tl-phase">Y3-4</div><div class="tl-title">التوسع والإطلاق التقني</div><div class="tl-desc">5 صيدليات + إطلاق PharmaPredict Beta + أول عملاء B2B + Series A.</div></div>
+              <div class="tl-item"><div class="tl-dot tld-green"></div><div class="tl-phase">Y5-7</div><div class="tl-title">النمو المتسارع</div><div class="tl-desc">10+ صيدليات + 50+ عميل SaaS + توسع خليجي + Series B.</div></div>
+              <div class="tl-item"><div class="tl-dot tld-gold"></div><div class="tl-phase">Y8-10</div><div class="tl-title">Pre-IPO وIPO</div><div class="tl-desc">تنظيم الهيكل القانوني + تعيين مصرف الطرح + الطرح في تداول السعودية.</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /page-taiba -->
+
+    <!-- ══════════════════════════════
+         PAGE 4: IQAMA (الإقامة)
+    ═══════════════════════════════════ -->
+    <div class="page" id="page-iqama">
+      <div class="page-content">
+
+        <div class="page-hero hero-blue">
+          <span class="hero-emoji">🕌</span>
+          <div class="hero-title">الإقامة المميزة العقارية</div>
+          <div class="hero-sub">دليل سريع — محدث يناير 2026<br>أحكام المدينة المنورة على ساكنها الصلاة والسلام</div>
+        </div>
+
+        <!-- 7 TYPES QUICK -->
+        <div class="section-title">الفئات السبعة — نظرة سريعة</div>
+        <div class="card">
+          <div class="card-body" style="padding-top:12px;">
+            <div class="mini-table">
+              <table class="mini-table">
+                <thead><tr><th>الفئة</th><th>الرسوم</th><th>المدة</th></tr></thead>
+                <tbody>
+                  <tr><td>🏠 مالك العقار ⭐</td><td style="color:var(--green); font-weight:700">4,000</td><td>مرتبطة بالملكية</td></tr>
+                  <tr><td>🏢 مستثمر أعمال</td><td>4,000</td><td>5 سنوات</td></tr>
+                  <tr><td>🚀 رائد أعمال</td><td>4,000</td><td>5 سنوات</td></tr>
+                  <tr><td>🎓 كفاءة استثنائية</td><td>4,000</td><td>5 سنوات</td></tr>
+                  <tr><td>🌟 موهبة</td><td>4,000</td><td>5 سنوات</td></tr>
+                  <tr><td>📅 محددة المدة</td><td style="color:var(--red)">100,000/سنة</td><td>1-5 سنوات</td></tr>
+                  <tr><td>♾️ دائمة (غير محددة)</td><td style="color:var(--red)">800,000</td><td>دائمة</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROPERTY IQAMA DETAIL -->
+        <div class="section-title">إقامة مالك العقار — الشروط</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-gold">🏠</div>
+            <div><div class="card-label">شروط العقار</div><div class="card-sublabel">يجب توافرها جميعاً</div></div>
+          </div>
+          <div class="card-body">
+            <div class="step-list">
+              <div class="step-item"><div class="step-dot sd-gold">✓</div><div class="step-content"><div class="step-title">قيمة ≥ 4 مليون ريال</div><div class="step-desc">مثبتة بتقييم معتمد من هيئة "تقييم" السعودية.</div></div></div>
+              <div class="step-item"><div class="step-dot sd-gold">✓</div><div class="step-content"><div class="step-title">عقار سكني قائم ومكتمل</div><div class="step-desc">لا تُقبل الأراضي أو العقارات تحت الإنشاء.</div></div></div>
+              <div class="step-item"><div class="step-dot sd-gold">✓</div><div class="step-content"><div class="step-title">غير مرهون ولا ممولّ</div><div class="step-desc">ممنوع الرهن قبل أو بعد الحصول على الإقامة.</div></div></div>
+              <div class="step-item"><div class="step-dot sd-gold">✓</div><div class="step-content"><div class="step-title">إقامة مرتبطة بالملكية</div><div class="step-desc">البيع = انتهاء الإقامة فوراً.</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MADINAH SPECIAL -->
+        <div class="section-title">أحكام المدينة المنورة (خاص)</div>
+        <div class="card" style="border:1px solid rgba(201,168,76,0.3)">
+          <div class="card-header" style="background:rgba(201,168,76,0.06)">
+            <div class="card-icon ci-gold">🌿</div>
+            <div><div class="card-label" style="color:var(--gold-light)">نظام الانتفاع في الحرمين</div></div>
+          </div>
+          <div class="card-body">
+            <div class="rights-grid">
+              <div class="right-item">
+                <span class="right-icon">🔑</span>
+                <div class="right-title">حق الانتفاع</div>
+                <div class="right-val">مسموح لحامل الإقامة المميزة المسلم — يُحسب ضمن الـ 4M</div>
+              </div>
+              <div class="right-item">
+                <span class="right-icon">🏠</span>
+                <div class="right-title">الملكية الكاملة</div>
+                <div class="right-val">مقيّدة — للسعوديين وبعض المسلمين بشروط خاصة</div>
+              </div>
+              <div class="right-item">
+                <span class="right-icon">🌙</span>
+                <div class="right-title">شرط الإسلام</div>
+                <div class="right-val">التملك والانتفاع للمسلمين فقط — لا استثناء</div>
+              </div>
+              <div class="right-item">
+                <span class="right-icon">🏢</span>
+                <div class="right-title">الإيجار</div>
+                <div class="right-val">حتى سنتين للأجنبي المسلم — قابل للتجديد مرتين</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW SYSTEM 2026 -->
+        <div class="section-title">نظام التملك الجديد 2026</div>
+        <div class="card" style="border:1px solid rgba(46,204,122,0.3)">
+          <div class="card-header" style="background:rgba(46,204,122,0.06)">
+            <div class="card-icon ci-green">🆕</div>
+            <div><div class="card-label" style="color:var(--green)">مرسوم ملكي — دخل حيز التنفيذ 22 يناير 2026</div></div>
+          </div>
+          <div class="card-body">
+            <div class="stat-row"><span class="stat-key">رقم المرسوم</span><span class="stat-val gold">M/14 — يوليو 2025</span></div>
+            <div class="stat-row"><span class="stat-key">تاريخ التنفيذ</span><span class="stat-val green">22 يناير 2026</span></div>
+            <div class="stat-row"><span class="stat-key">التطبيق</span><span class="stat-val">نطاقات جغرافية محددة</span></div>
+            <div class="stat-row"><span class="stat-key">الرياض وجدة</span><span class="stat-val green">مفتوحتان الآن</span></div>
+            <div class="stat-row"><span class="stat-key">بوابة التسجيل</span><span class="stat-val blue">realestate.gov.sa</span></div>
+          </div>
+        </div>
+
+        <!-- INDIRECT INVESTMENT -->
+        <div class="section-title">الاستثمار غير المباشر في الحرمين</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-blue">📈</div>
+            <div><div class="card-label">أسهم شركات عقارات الحرمين</div><div class="card-sublabel">مسموح للأجانب حتى 49% — قرار يناير 2025</div></div>
+          </div>
+          <div class="card-body">
+            <div class="stat-row"><span class="stat-key">جبل عمر</span><span class="stat-val gold">13.6B ر.س متاح للأجانب</span></div>
+            <div class="stat-row"><span class="stat-key">شركة طيبة</span><span class="stat-val">6B ر.س متاح للأجانب</span></div>
+            <div class="stat-row"><span class="stat-key">مكة للإنشاء</span><span class="stat-val">9.5B ر.س متاح للأجانب</span></div>
+            <div class="stat-row"><span class="stat-key">نسبة الأجانب</span><span class="stat-val green">حتى 49%</span></div>
+          </div>
+        </div>
+
+        <!-- STEPS -->
+        <div class="section-title">خطوات التقديم (ملخص)</div>
+        <div class="card">
+          <div class="card-body">
+            <div class="step-list">
+              <div class="step-item"><div class="step-dot sd-gold">1</div><div class="step-content"><div class="step-title">تحديد العقار والتقييم</div><div class="step-desc">عقار سكني ≥ 4M ر.س + تقييم هيئة "تقييم"</div></div></div>
+              <div class="step-item"><div class="step-dot sd-gold">2</div><div class="step-content"><div class="step-title">إتمام الملكية أو الانتفاع</div><div class="step-desc">كاتب عدل + تسجيل في وزارة العدل</div></div></div>
+              <div class="step-item"><div class="step-dot sd-gold">3</div><div class="step-content"><div class="step-title">الفحص الطبي + التأمين</div><div class="step-desc">مركز معتمد + تأمين ساري المفعول</div></div></div>
+              <div class="step-item"><div class="step-dot sd-gold">4</div><div class="step-content"><div class="step-title">التقديم عبر pr.gov.sa</div><div class="step-desc">رفع المستندات + دفع 4,000 ريال</div></div></div>
+              <div class="step-item"><div class="step-dot sd-green">5</div><div class="step-content"><div class="step-title">الانتظار والموافقة</div><div class="step-desc">2-8 أسابيع + استلام الإقامة إلكترونياً</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BENEFITS -->
+        <div class="section-title">أبرز مزايا الإقامة المميزة</div>
+        <div class="rights-grid">
+          <div class="right-item"><span class="right-icon">✈️</span><div class="right-title">دخول وخروج حر</div><div class="right-val">بدون كفيل أو إذن مسبق</div></div>
+          <div class="right-item"><span class="right-icon">👨‍👩‍👧</span><div class="right-title">إقامة الأسرة</div><div class="right-val">الزوج + الأبناء دون 25</div></div>
+          <div class="right-item"><span class="right-icon">💼</span><div class="right-title">العمل الحر</div><div class="right-val">بدون كفيل سعودي</div></div>
+          <div class="right-item"><span class="right-icon">🚗</span><div class="right-title">تسجيل مركبات</div><div class="right-val">باسم حامل الإقامة</div></div>
+        </div>
+
+      </div>
+    </div><!-- /page-iqama -->
+
+    <!-- ══════════════════════════════
+         PAGE 5: PLANNER (الجدولة)
+    ═══════════════════════════════════ -->
+    <div class="page" id="page-plan">
+      <div class="page-content">
+
+        <div class="page-hero hero-purple">
+          <span class="hero-emoji">📅</span>
+          <div class="hero-title">الجدول الأسبوعي</div>
+          <div class="hero-sub">ثلاثة محاور: الأعمال • سيرة الشيخ • الروحانيات<br>نظام الحضور المتوازن</div>
+        </div>
+
+        <!-- DOMAINS -->
+        <div class="section-title">محاور الحياة الثلاثة</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:14px;">
+          <div class="mini-card" style="background:var(--gold-dim); border:1px solid rgba(201,168,76,0.25)">
+            <div style="font-size:20px; margin-bottom:4px;">💼</div>
+            <div style="font-size:11px; color:var(--gold-light); font-weight:700;">الأعمال</div>
+            <div style="font-size:10px; color:var(--text3);">الساقي + طيبة</div>
+          </div>
+          <div class="mini-card" style="background:var(--purple-dim); border:1px solid rgba(155,114,255,0.25)">
+            <div style="font-size:20px; margin-bottom:4px;">📖</div>
+            <div style="font-size:11px; color:var(--purple); font-weight:700;">السيرة</div>
+            <div style="font-size:10px; color:var(--text3);">سيرة الشيخ ق.س</div>
+          </div>
+          <div class="mini-card" style="background:var(--green-dim); border:1px solid rgba(46,204,122,0.25)">
+            <div style="font-size:20px; margin-bottom:4px;">🌿</div>
+            <div style="font-size:11px; color:var(--green); font-weight:700;">الروحانيات</div>
+            <div style="font-size:10px; color:var(--text3);">الطريقة + العبادة</div>
+          </div>
+        </div>
+
+        <!-- DAILY SCHEDULE -->
+        <div class="section-title">النموذج اليومي المثالي</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-purple">⏰</div>
+            <div><div class="card-label">يوم العمل النموذجي</div></div>
+          </div>
+          <div class="card-body" style="padding:10px 14px;">
+            <div class="time-block"><div class="tb-time">4:30</div><div class="tb-card tb-green"><div class="tb-title">🌙 صلاة الفجر + أوراد</div><div class="tb-detail">ذكر + حزب الطريقة الخلوتية الودودية</div></div></div>
+            <div class="time-block"><div class="tb-time">5:30</div><div class="tb-card tb-purple"><div class="tb-title">📖 جلسة سيرة الشيخ</div><div class="tb-detail">كتابة + مراجعة مصادر + Pomodoro × 2</div></div></div>
+            <div class="time-block"><div class="tb-time">7:30</div><div class="tb-card tb-gray"><div class="tb-title">🍳 إفطار + راحة</div><div class="tb-detail">فصل بين الجلسات</div></div></div>
+            <div class="time-block"><div class="tb-time">8:30</div><div class="tb-card tb-gold"><div class="tb-title">💼 مشروع الساقي</div><div class="tb-detail">تنفيذ مهام الخطة + متابعة الإجراءات القانونية</div></div></div>
+            <div class="time-block"><div class="tb-time">11:00</div><div class="tb-card tb-blue"><div class="tb-title">💊 مشروع طيبة</div><div class="tb-detail">دراسة جدوى + بحث السوق + PharmaPredict</div></div></div>
+            <div class="time-block"><div class="tb-time">13:00</div><div class="tb-card tb-green"><div class="tb-title">🕐 صلاة الظهر + قيلولة</div><div class="tb-detail">استراحة إلزامية 45 دقيقة</div></div></div>
+            <div class="time-block"><div class="tb-time">14:30</div><div class="tb-card tb-gold"><div class="tb-title">💼 متابعة المهام المتبقية</div><div class="tb-detail">إيميلات + اتصالات + توثيق</div></div></div>
+            <div class="time-block"><div class="tb-time">16:00</div><div class="tb-card tb-green"><div class="tb-title">🕓 صلاة العصر + رياضة</div><div class="tb-detail">مشي أو رياضة خفيفة 30 دقيقة</div></div></div>
+            <div class="time-block"><div class="tb-time">17:30</div><div class="tb-card tb-purple"><div class="tb-title">📖 جلسة سيرة ثانية (اختياري)</div><div class="tb-detail">مراجعة ما كتب + بحث إضافي</div></div></div>
+            <div class="time-block"><div class="tb-time">19:00</div><div class="tb-card tb-green"><div class="tb-title">🌅 صلاة المغرب + أسرة</div><div class="tb-detail">وقت الأسرة — لا أعمال</div></div></div>
+            <div class="time-block"><div class="tb-time">20:30</div><div class="tb-card tb-green"><div class="tb-title">🌙 صلاة العشاء + ورد</div><div class="tb-detail">ختم الذكر اليومي</div></div></div>
+            <div class="time-block"><div class="tb-time">21:30</div><div class="tb-card tb-gray"><div class="tb-title">💤 نوم مبكر</div><div class="tb-detail">إغلاق كل الأجهزة</div></div></div>
+          </div>
+        </div>
+
+        <!-- WEEKLY -->
+        <div class="section-title">توزيع الوقت الأسبوعي</div>
+        <div class="card">
+          <div class="card-body">
+            <div class="progress-item">
+              <div class="progress-label"><span>💼 الأعمال (الساقي + طيبة)</span><span class="progress-pct">45%</span></div>
+              <div class="progress-track"><div class="progress-fill pf-gold" style="width:45%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>📖 سيرة الشيخ رضي الله عنه</span><span class="progress-pct">25%</span></div>
+              <div class="progress-track"><div class="progress-fill pf-purple" style="width:25%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>🌿 الروحانيات والطريقة</span><span class="progress-pct">20%</span></div>
+              <div class="progress-track"><div class="progress-fill pf-green" style="width:20%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>👨‍👩‍👧 الأسرة والراحة</span><span class="progress-pct">10%</span></div>
+              <div class="progress-track"><div class="progress-fill pf-blue" style="width:10%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANTI PROCRASTINATION -->
+        <div class="section-title">نظام مكافحة التسويف</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-red">⚡</div>
+            <div><div class="card-label">بروتوكول إعادة التشغيل</div></div>
+          </div>
+          <div class="card-body">
+            <div class="step-list">
+              <div class="step-item"><div class="step-dot sd-gold">1</div><div class="step-content"><div class="step-title">قاعدة الـ 2 دقيقة</div><div class="step-desc">أي مهمة تأخذ أقل من دقيقتين — افعلها الآن فوراً.</div></div></div>
+              <div class="step-item"><div class="step-dot sd-gold">2</div><div class="step-content"><div class="step-title">Pomodoro 25/5</div><div class="step-desc">25 دقيقة تركيز + 5 دقيقة راحة. بعد 4 جلسات: استراحة 20 دقيقة.</div></div></div>
+              <div class="step-item"><div class="step-dot sd-gold">3</div><div class="step-content"><div class="step-title">مهمة واحدة كبرى يومياً</div><div class="step-desc">حدد "المهمة الأهم" كل صباح قبل أي شيء آخر وأنجزها أولاً.</div></div></div>
+              <div class="step-item"><div class="step-dot sd-gold">4</div><div class="step-content"><div class="step-title">السؤال المحفّز</div><div class="step-desc">"ما الذي سيكون الشيخ سعيداً به لو رآه اليوم؟" — استخدمه لكسر التسويف.</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHEIKH BIOGRAPHY -->
+        <div class="section-title">مشروع سيرة الشيخ</div>
+        <div class="card" style="border:1px solid rgba(155,114,255,0.3)">
+          <div class="card-header" style="background:rgba(155,114,255,0.06)">
+            <div class="card-icon ci-purple">📚</div>
+            <div>
+              <div class="card-label" style="color:var(--purple)">سيرة الشيخ السيد عبد الودود</div>
+              <div class="card-sublabel">الطريقة الخلوتية الودودية المحمدية</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="stat-row"><span class="stat-key">اسم الكتاب</span><span class="stat-val purple">قيد التأليف</span></div>
+            <div class="stat-row"><span class="stat-key">المؤلف</span><span class="stat-val">د. خالد الأنصاري / عبدالله الوارث</span></div>
+            <div class="stat-row"><span class="stat-key">الفصول الرئيسية</span><span class="stat-val">أسماء الله الـ 99 + الحديث + التراجم</span></div>
+            <div class="stat-row"><span class="stat-key">الهدف</span><span class="stat-val gold">نشر الطريقة عالمياً</span></div>
+            <div class="alert al-purple" style="margin-top:12px;">
+              <div class="alert-icon">🌿</div>
+              <div class="alert-text" style="color:var(--text2);">هذا المشروع هو مهمة الخلافة المقدسة — إحياء إرث الشيخ السيد عبد الودود عبد النبي محمود السامرائي قدس الله سره ونشر طريقته في أرجاء العالم.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INSTALL GUIDE -->
+        <div class="section-title">📱 دليل التثبيت على الآيفون</div>
+        <div class="card" style="border:1px solid rgba(74,158,255,0.3)">
+          <div class="card-header" style="background:rgba(74,158,255,0.06)">
+            <div class="card-icon ci-blue">📲</div>
+            <div><div class="card-label" style="color:var(--blue)">تثبيت التطبيق على iPhone 17 Pro Max</div></div>
+          </div>
+          <div class="card-body">
+            <div class="install-step">
+              <div class="install-num">1</div>
+              <div class="install-text">
+                <div class="install-title">افتح الملف في Safari</div>
+                <div class="install-desc">افتح تطبيق Safari على الآيفون (ليس Chrome أو Firefox). افتح الملف عبر رابط أو من iCloud/Files.</div>
+              </div>
+            </div>
+            <div class="install-step">
+              <div class="install-num">2</div>
+              <div class="install-text">
+                <div class="install-title">اضغط على زر المشاركة</div>
+                <div class="install-desc">اضغط على أيقونة المشاركة ⬆️ في الأسفل وسط شاشة Safari — المربع الذي له سهم للأعلى.</div>
+              </div>
+            </div>
+            <div class="install-step">
+              <div class="install-num">3</div>
+              <div class="install-text">
+                <div class="install-title">اختر "إضافة إلى الشاشة الرئيسية"</div>
+                <div class="install-desc">مرّر قائمة المشاركة للأسفل حتى تجد "Add to Home Screen" أو "إضافة إلى الشاشة الرئيسية".</div>
+              </div>
+            </div>
+            <div class="install-step">
+              <div class="install-num">4</div>
+              <div class="install-text">
+                <div class="install-title">اختر اسماً للتطبيق</div>
+                <div class="install-desc">اكتب "الساقي" أو الاسم الذي تريده ثم اضغط "Add" أو "إضافة".</div>
+              </div>
+            </div>
+            <div class="install-step">
+              <div class="install-num">5</div>
+              <div class="install-text">
+                <div class="install-title">التطبيق جاهز! 🎉</div>
+                <div class="install-desc">ستجد أيقونة التطبيق على شاشة الهوم. يعمل في وضع Standalone مثل أي تطبيق عادي تماماً — بشريط حالة أسود وبدون Safari.</div>
+              </div>
+            </div>
+            <div class="alert al-blue" style="margin-top:12px;">
+              <div class="alert-icon">💡</div>
+              <div class="alert-text" style="color:var(--text2);">لا تنسى: افتح التطبيق من أيقونة الشاشة الرئيسية (مش من Safari مباشرة) حتى يشتغل بوضع التطبيق الكامل.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /page-plan -->
+
+  </div><!-- /pages-wrap -->
+
+  <!-- TAB BAR -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('home')" id="tab-home">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label">الرئيسية</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('saqi')" id="tab-saqi">
+      <span class="tab-icon">🍵</span>
+      <span class="tab-label">الساقي</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('taiba')" id="tab-taiba">
+      <span class="tab-icon">💊</span>
+      <span class="tab-label">طيبة</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('iqama')" id="tab-iqama">
+      <span class="tab-icon">🕌</span>
+      <span class="tab-label">الإقامة</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('plan')" id="tab-plan">
+      <span class="tab-icon">📅</span>
+      <span class="tab-label">الجدولة</span>
+    </button>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+// ═══════════ TAB SWITCHING ═══════════
+function switchTab(id) {
+  // Deactivate all pages & tabs
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+  // Activate selected
+  const page = document.getElementById('page-' + id);
+  const tab  = document.getElementById('tab-' + id);
+  if (page) {
+    page.classList.add('active');
+    page.scrollTop = 0;
+  }
+  if (tab) tab.classList.add('active');
+
+  // Haptic feedback (iOS)
+  if (window.navigator && window.navigator.vibrate) window.navigator.vibrate(10);
+}
+
+// ═══════════ ACCORDION ═══════════
+function toggleAcc(trigger) {
+  const body = trigger.nextElementSibling;
+  const isOpen = trigger.classList.contains('open');
+
+  // Close all in same card
+  const card = trigger.closest('.card-body') || trigger.closest('.card');
+  if (card) {
+    card.querySelectorAll('.accordion-trigger.open').forEach(t => {
+      t.classList.remove('open');
+      t.nextElementSibling.classList.remove('open');
+    });
+  }
+
+  if (!isOpen) {
+    trigger.classList.add('open');
+    body.classList.add('open');
+  }
+}
+
+// ═══════════ PWA SERVICE WORKER ═══════════
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+// ═══════════ PROGRESS ANIMATION ═══════════
+document.addEventListener('DOMContentLoaded', () => {
+  const fills = document.querySelectorAll('.progress-fill');
+  setTimeout(() => {
+    fills.forEach(f => {
+      const w = f.style.width;
+      f.style.width = '0%';
+      setTimeout(() => { f.style.width = w; }, 50);
+    });
+  }, 300);
+});
+
+// ═══════════ IOS STANDALONE CHECK ═══════════
+if (window.navigator.standalone) {
+  document.body.style.paddingTop = '0';
+}
+
+// ═══════════ SWIPE NAVIGATION ═══════════
+let touchStartX = 0;
+let touchStartY = 0;
+const tabs = ['home','saqi','taiba','iqama','plan'];
+
+document.querySelector('.pages-wrap').addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+document.querySelector('.pages-wrap').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+  if (Math.abs(dx) > 60 && dy < 80) {
+    const current = tabs.findIndex(t => document.getElementById('page-'+t).classList.contains('active'));
+    if (dx < 0 && current < tabs.length - 1) switchTab(tabs[current + 1]); // swipe left = next
+    if (dx > 0 && current > 0) switchTab(tabs[current - 1]); // swipe right = prev
+  }
+}, { passive: true });
+</script>
+</body>
+</html>
